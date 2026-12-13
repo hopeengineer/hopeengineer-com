@@ -12,9 +12,9 @@ export function ServicesSection() {
     <ScrollSection triggerOffset="top 80%" className="py-20 md:py-32 lg:min-h-[120vh] flex items-center">
       <div className="container px-4 md:px-6 z-10">
         <div className="mb-16 md:mb-24 flex flex-col items-center text-center">
-          <h2 className="text-sm font-code tracking-[0.2em] text-primary uppercase mb-4">Engineering Expertise</h2>
-          <h3 className="text-4xl md:text-6xl font-headline font-bold text-gradient-light max-w-3xl leading-tight">
-            Scalable Systems <br/> & Architecture
+          <h2 className="text-sm font-code tracking-[0.2em] text-primary uppercase mb-4">Work with me</h2>
+          <h3 className="max-w-3xl text-balance text-4xl font-headline font-semibold leading-[1.02] tracking-[-0.03em] text-foreground md:text-6xl">
+            Two ways to work <span className="lit">with me.</span>
           </h3>
           <p className="max-w-[700px] mt-6 text-muted-foreground md:text-xl font-body">
             From high-performance web infrastructure to AI-driven automation, I build production-ready technology that scales and creates real impact.

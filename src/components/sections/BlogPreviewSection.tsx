@@ -38,11 +38,11 @@ export function BlogPreviewSection() {
       <div className="container px-4 md:px-6 z-10 w-full">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16">
           <div>
-            <h2 className="text-sm font-code tracking-[0.2em] text-primary uppercase mb-4">Transmission Log</h2>
-            <h3 className="text-4xl md:text-5xl font-headline font-bold text-gradient-light">Latest Signals</h3>
+            <h2 className="text-sm font-code tracking-[0.2em] text-primary uppercase mb-4">From the blog</h2>
+            <h3 className="text-4xl font-headline font-semibold tracking-[-0.03em] text-foreground md:text-5xl">Latest <span className="lit">signals.</span></h3>
           </div>
           <Button variant="link" className="mt-4 md:mt-0 text-white/50 hover:text-white glass px-6" asChild>
-            <Link href="/blog">View All Records <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            <Link href="/blog">All posts <ArrowRight className="ml-2 h-4 w-4" /></Link>
           </Button>
         </div>
 

@@ -1,33 +1,22 @@
 'use client';
 
 import { Canvas } from '@react-three/fiber';
-import { Environment } from '@react-three/drei';
-import { BrainNetwork } from './BrainNetwork';
-import { ScrollCamera } from './ScrollCamera';
-import { PostProcessing } from './PostProcessing';
-import { LiveSketch } from './LiveSketch';
+import { HopeField } from './HopeField';
 
+// The site's one living visual: a thousand lights, one for each child the mission is for.
+// It sits behind every page; the home page's mission section moves it through the story.
 export default function Experience() {
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none bg-[#050814]">
-      <LiveSketch />
+    <div className="pointer-events-none fixed inset-0 z-0 bg-background" aria-hidden="true">
       <Canvas
-        camera={{ position: [0, 0, 15], fov: 75, near: 0.1, far: 100 }}
-        gl={{ antialias: false, powerPreference: 'high-performance', alpha: true }}
-        dpr={[1, 2]} // Optimize pixel ratio
+        camera={{ position: [0, 0, 12], fov: 50, near: 0.1, far: 120 }}
+        dpr={[1, 1.5]}
+        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
-        <fog attach="fog" args={['#050814', 5, 40]} /> {/* Fade into darkness */}
-        
-        {/* Ambient lighting to make colors pop */}
-        <ambientLight intensity={0.5} />
-        
-        {/* Core elements */}
-        <BrainNetwork />
-        <ScrollCamera />
-        
-        {/* Post Processing for Cinematic Feel */}
-        <PostProcessing />
+        <HopeField />
       </Canvas>
+      {/* The edges fall away into the page colour, so copy reads over the lights anywhere */}
+      <div className="absolute inset-0 bg-[radial-gradient(125%_95%_at_50%_45%,transparent_50%,hsl(var(--background))_100%)]" />
     </div>
   );
 }

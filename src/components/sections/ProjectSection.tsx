@@ -45,7 +45,7 @@ export function ProjectSection({ project, headingLevel = 'h3' }: ProjectSectionP
               />
               <Heading
                 id={`${project.id}-title`}
-                className="text-5xl md:text-6xl font-headline font-bold tracking-tight text-gradient-light"
+                className="text-5xl md:text-6xl font-headline font-semibold tracking-[-0.03em] text-foreground"
               >
                 {project.name}
               </Heading>

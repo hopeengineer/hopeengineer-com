@@ -16,10 +16,16 @@ export default {
       },
     },
     extend: {
+      screens: {
+        // Wide enough for the mission's copy and picture side by side. HopeField.tsx uses the same rule.
+        wide: { raw: '(min-width: 1024px) and (min-aspect-ratio: 7/5)' },
+      },
       fontFamily: {
-        body: ['var(--font-inter)', 'Inter', 'sans-serif'],
-        headline: ['var(--font-space-grotesk)', 'Space Grotesk', 'sans-serif'],
-        code: ['var(--font-source-code-pro)', 'Source Code Pro', 'monospace'],
+        sans: ['var(--font-sans)', 'Inter Tight', 'system-ui', 'sans-serif'],
+        body: ['var(--font-sans)', 'Inter Tight', 'system-ui', 'sans-serif'],
+        headline: ['var(--font-sans)', 'Inter Tight', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Instrument Serif', 'Georgia', 'serif'],
+        code: ['var(--font-mono)', 'JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',

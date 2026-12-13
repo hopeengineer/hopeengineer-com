@@ -111,7 +111,7 @@ export function TestimonialsSection() {
       <div className="w-full">
         <div className="container mb-12 px-4 text-center md:mb-16 md:px-6">
           <p className="text-sm font-code tracking-[0.2em] text-primary uppercase mb-4">Testimonials</p>
-          <h2 className="text-4xl md:text-6xl font-headline font-bold text-gradient-light leading-tight">What people say</h2>
+          <h2 className="text-4xl font-headline font-semibold leading-[1.02] tracking-[-0.03em] text-foreground md:text-6xl">What people <span className="lit">say.</span></h2>
         </div>
 
         <div className="space-y-6">

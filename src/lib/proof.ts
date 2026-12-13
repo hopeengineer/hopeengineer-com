@@ -61,9 +61,10 @@ export const bestPosts: ProofPost[] = [
 export const heroPosts = bestPosts.slice(0, 3);
 export const morePosts = bestPosts.slice(3);
 
+// The numbers stuck around the portrait in the hero. Followers: 34,788 on 13 December 2026, rounded down.
 export const proofStats = [
-  { value: '31.8K', label: 'followers on Threads' },
-  { value: '1.2M', label: 'views on a single post' },
+  { value: '34.7K', label: 'followers on Threads' },
+  { value: '1.2M', label: 'views on one post' },
   { value: '21.4K', label: 'likes on one post' },
   { value: '2,000+', label: 'creators on Threadify' },
 ];

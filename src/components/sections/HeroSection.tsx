@@ -3,10 +3,20 @@
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { bestPosts } from '@/lib/proof';
+import { bestPosts, proofStats, THREADS_PROFILE } from '@/lib/proof';
 import { WaveCards } from './WaveCards';
 
 const PORTRAIT = '/images/sameera-portrait.jpg';
+
+// Where each number sits around the photo, in proofStats order: followers, views, likes, creators.
+// Amber and paper alternate corner to corner; each tilts a different way and floats on its own beat.
+const STICKERS = [
+  { place: '-bottom-5 -right-6 rotate-[-5deg]', tone: 'bg-primary text-primary-foreground', delay: '0s', duration: '7s' },
+  // On phones the photo is small, so the stickers sit further out and only overlap its edges
+  { place: 'top-2 -left-[5.25rem] rotate-[-7deg] sm:top-6 sm:-left-8 lg:-left-14', tone: 'bg-primary text-primary-foreground', delay: '-2s', duration: '8s' },
+  { place: 'top-[36%] -right-[5.25rem] rotate-[5deg] sm:top-[30%] sm:-right-7 lg:-right-12', tone: 'bg-[#f4f1ea] text-black', delay: '-4s', duration: '7.5s' },
+  { place: 'bottom-[22%] -left-[5.25rem] rotate-[3deg] sm:bottom-[18%] sm:-left-7 lg:-left-12', tone: 'bg-[#f4f1ea] text-black', delay: '-1s', duration: '8.5s' },
+];
 
 const products = [
   { href: '#threadify', logo: '/images/threadify-logo.png', name: 'Threadify', job: 'Turns your posts into leads', short: 'Posts into leads' },
@@ -56,11 +66,11 @@ export function HeroSection() {
             <p className="font-code text-xs md:text-sm uppercase tracking-[0.25em] text-white/60">
               Sameera <span aria-hidden="true">·</span> hopeengineer
             </p>
-            <h1 className="mt-6 text-[2.6rem] font-headline font-bold tracking-tighter sm:text-6xl lg:text-[4.25rem] leading-[1.03] text-foreground drop-shadow-2xl text-balance">
-              I rebuilt my life from zero in under 2 years.
+            <h1 className="mt-6 text-[2.6rem] font-headline font-semibold tracking-[-0.03em] sm:text-6xl lg:text-[4.5rem] leading-[0.98] text-foreground text-balance">
+              I rebuilt my life from zero <span className="lit">in under 2 years.</span>
             </h1>
             <p className="mt-6 max-w-[520px] text-xl md:text-2xl font-body leading-snug text-white/80 text-balance">
-              Now I build AI that gives you <span className="text-gradient-primary font-semibold">your time back.</span>
+              Now I build AI that gives you <span className="font-semibold text-foreground">your time back.</span>
             </p>
           </div>
           <div className="mt-10 hidden flex-col items-start gap-6 lg:flex">
@@ -79,11 +89,44 @@ export function HeroSection() {
           <div className="relative z-20 aspect-[3/4] w-full overflow-hidden rounded-[1.75rem] border border-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_80px_rgba(255,170,0,0.18)]">
             <Image src={PORTRAIT} alt="Sameera (hopeengineer)" fill sizes="(min-width: 1024px) 400px, 300px" className="object-cover" priority />
           </div>
-          {/* The sticker */}
-          <div className="absolute -bottom-5 -right-6 z-30 rotate-[-5deg] rounded-xl bg-primary px-4 py-3 text-primary-foreground shadow-2xl md:px-5 md:py-4">
-            <p className="font-headline text-2xl font-bold leading-none tabular-nums md:text-4xl">31.8K</p>
-            <p className="mt-1 text-[0.6875rem] font-semibold uppercase tracking-wider md:text-xs">followers on Threads</p>
-          </div>
+          {/* The numbers, stuck around the photo. Followers is a link to the Threads profile. */}
+          <ul aria-label="By the numbers">
+            {proofStats.map((stat, i) => {
+              const s = STICKERS[i];
+              const body = (
+                <>
+                  <span className="block font-headline text-xl font-semibold leading-none tracking-[-0.03em] tabular-nums sm:text-2xl lg:text-[2.1rem]">
+                    {stat.value}
+                  </span>
+                  <span className="mt-1 block text-[10px] font-semibold uppercase leading-tight tracking-wider sm:text-[11px]">
+                    {stat.label}
+                    {i === 0 && <span aria-hidden="true"> ↗</span>}
+                  </span>
+                </>
+              );
+              const cls = `block rounded-xl px-3 py-2 shadow-[0_18px_40px_rgba(0,0,0,0.55)] sm:px-4 sm:py-3 ${s.tone}`;
+              return (
+                <li
+                  key={stat.label}
+                  className={`absolute z-30 ${s.place} animate-float motion-reduce:animate-none`}
+                  style={{ animationDelay: s.delay, animationDuration: s.duration }}
+                >
+                  {i === 0 ? (
+                    <a
+                      href={THREADS_PROFILE}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${cls} transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`}
+                    >
+                      {body}
+                    </a>
+                  ) : (
+                    <div className={cls}>{body}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
         {/* Phones and tablets: the products, then the button, below the photo */}

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Space_Grotesk, Source_Code_Pro } from 'next/font/google';
+import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import Header from '@/components/layout/header';
@@ -10,22 +10,23 @@ import SmoothScrollProvider from '@/components/smooth-scroll-provider';
 import Experience from '@/components/3d/Experience';
 import { SOCIAL_LINKS } from '@/lib/data';
 
-const inter = Inter({
+// The same type family as Sharpy: Inter Tight for everything you read, Instrument Serif italic for the one lit
+// phrase in a headline, JetBrains Mono for the small instrument labels and readouts.
+const interTight = Inter_Tight({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-inter',
+  variable: '--font-sans',
 });
 
-const spaceGrotesk = Space_Grotesk({
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  weight: ['500', '700'],
-  variable: '--font-space-grotesk',
+  weight: '400',
+  style: 'italic',
+  variable: '--font-serif',
 });
 
-const sourceCodePro = Source_Code_Pro({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-source-code-pro',
+  variable: '--font-mono',
 });
 
 const SITE_DESCRIPTION =
@@ -83,7 +84,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${spaceGrotesk.variable} ${sourceCodePro.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`dark ${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <body
         className={cn("font-body antialiased", "min-h-screen bg-transparent text-foreground font-sans")}
         suppressHydrationWarning
@@ -98,6 +99,8 @@ export default function RootLayout({
               <Footer />
             </div>
             <Toaster />
+            {/* Film grain over everything, very faint */}
+            <div className="grain" aria-hidden="true" />
           </SmoothScrollProvider>
         </SupabaseProvider>
       </body>

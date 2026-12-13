@@ -142,7 +142,7 @@ const Header = () => {
             ) : (
               <div className="hidden items-center gap-4 md:flex">
                 <Button variant="ghost" asChild className="font-code text-xs uppercase tracking-widest hover:bg-white/10 hover:text-white">
-                  <Link href="/login">Authenticate</Link>
+                  <Link href="/login">Sign in</Link>
                 </Button>
               </div>
             )}
